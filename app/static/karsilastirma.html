@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Model Karşılaştırması</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/static/stil.css">
+  <script src="/static/karsilastirma.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="kap">
+      <a class="marka" href="/">Kalp Hastalığı Risk Tahmini</a>
+      <nav aria-label="Sayfalar">
+        <a href="/">Tahmin</a>
+        <a href="/karsilastirma" aria-current="page">Karşılaştırma</a>
+        <a href="/hakkinda">Hakkında</a>
+      </nav>
+    </div>
+  </header>
+  <div class="teshis-notu" role="note">
+    <p class="kap">Bu uygulama bir ders projesidir, tıbbi teşhis aracı değildir. Sağlık kararları için hekime başvurun.</p>
+  </div>
+  <main class="kap">
+    <h1>Modellerin karşılaştırması</h1>
+    <p class="giris">Dört model aynı eğitim verisiyle eğitildi ve eğitimde hiç görmedikleri test kayıtlarıyla ölçüldü. Tablolar ve yorumdaki sayılar eğitim çıktılarından okunur.</p>
+    <p class="hata" id="yukleme-hatasi" role="alert"></p>
+
+    <section class="kutu">
+      <h2>Test sonuçları (eşik 0,50)</h2>
+      <div class="tablo-kap">
+        <table>
+          <thead><tr><th scope="col">Model</th><th scope="col">Accuracy</th><th scope="col">Precision</th><th scope="col">Recall</th><th scope="col">F1</th><th scope="col">ROC-AUC</th></tr></thead>
+          <tbody id="test-tablosu"></tbody>
+        </table>
+      </div>
+      <p class="kucuk">Renkli satır, uygulamada kullanılan final modeldir.</p>
+    </section>
+
+    <section class="kutu">
+      <h2>Kısa yorum</h2>
+      <ul id="yorum"></ul>
+    </section>
+
+    <section class="kutu">
+      <h2>Optimizasyon öncesi ve sonrası</h2>
+      <p>Eğitim setinde 5 katlı çapraz doğrulama ile ölçülen ROC-AUC (ortalama ± standart sapma).</p>
+      <div class="tablo-kap">
+        <table>
+          <thead><tr><th scope="col">Model</th><th scope="col">Öncesi</th><th scope="col">Sonrası</th><th scope="col">Kazanç</th></tr></thead>
+          <tbody id="optimizasyon-tablosu"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="kutu">
+      <h2>Final model: eşiğin etkisi (test seti)</h2>
+      <div class="tablo-kap">
+        <table>
+          <thead><tr><th scope="col">Eşik</th><th scope="col">Recall</th><th scope="col">Precision</th><th scope="col">Kaçırılan hasta</th><th scope="col">Yanlış alarm</th></tr></thead>
+          <tbody id="esik-tablosu"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <div class="grafikler">
+      <figure class="kutu">
+        <img src="/grafikler/roc_egrileri.png" alt="Dört modelin test setindeki ROC eğrileri; sayısal karşılığı test sonuçları tablosundaki ROC-AUC sütunudur.">
+        <figcaption>Eğri sol üst köşeye ne kadar yakınsa model hasta ile sağlıklıyı o kadar iyi ayırır.</figcaption>
+      </figure>
+      <figure class="kutu">
+        <img src="/grafikler/karisiklik_matrisleri.png" alt="Dört modelin 0,50 eşiğindeki karışıklık matrisleri.">
+        <figcaption>Sol alt kare kaçırılan hastaları, sağ üst kare yanlış alarmları gösterir.</figcaption>
+      </figure>
+    </div>
+  </main>
+</body>
+</html>

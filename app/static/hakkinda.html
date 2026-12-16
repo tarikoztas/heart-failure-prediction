@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Proje Hakkında</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/static/stil.css">
+</head>
+<body>
+  <header>
+    <div class="kap">
+      <a class="marka" href="/">Kalp Hastalığı Risk Tahmini</a>
+      <nav aria-label="Sayfalar">
+        <a href="/">Tahmin</a>
+        <a href="/karsilastirma">Karşılaştırma</a>
+        <a href="/hakkinda" aria-current="page">Hakkında</a>
+      </nav>
+    </div>
+  </header>
+  <div class="teshis-notu" role="note">
+    <p class="kap">Bu uygulama bir ders projesidir, tıbbi teşhis aracı değildir. Sağlık kararları için hekime başvurun.</p>
+  </div>
+  <main class="kap">
+    <h1>Proje hakkında</h1>
+    <p class="giris">İstanbul Üniversitesi-Cerrahpaşa, Introduction to Machine Learning dersi dönem projesi.</p>
+
+    <section class="kutu">
+      <h2>Problem</h2>
+      <p>Amaç, bir kişinin 11 klinik bilgisinden kalp hastalığı olup olmadığını tahmin etmektir. Hasta birine "düşük risk" demek, sağlıklı birine "yüksek risk" demekten daha ağır bir hatadır. Bu yüzden karar eşiği, hastaları kaçırmamaya daha çok önem verecek şekilde seçildi.</p>
+    </section>
+
+    <section class="kutu">
+      <h2>Veri</h2>
+      <p>Kaggle'daki <a href="https://www.kaggle.com/datasets/fedesoriano/heart-failure-prediction">Heart Failure Prediction Dataset</a> (fedesoriano) kullanıldı. Sette 918 kayıt, 11 özellik ve bir hedef sütunu var; 508 kayıt kalp hastası, 410 kayıt normal.</p>
+      <p>172 kayıtta kolesterol 0 yazıyor. Bu mümkün olmadığı için bu değerler "ölçülmemiş" kabul edildi ve doldurma işlemine bırakıldı.</p>
+    </section>
+
+    <section class="kutu">
+      <h2>Yöntem</h2>
+      <ol>
+        <li>Veri %80 eğitim, %20 test olarak ayrıldı. Test seti yalnızca en sonda kullanıldı.</li>
+        <li>Sayısal değerler ölçeklendi, eksikler eğitim verisinin ortancasıyla dolduruldu, kategoriler sayıya çevrildi.</li>
+        <li>Lojistik Regresyon, KNN, Karar Ağacı ve Random Forest eğitildi; ayarları 5 katlı çapraz doğrulamayla arandı.</li>
+        <li>Çapraz doğrulama ROC-AUC'si en yüksek model final model oldu.</li>
+        <li>Karar eşiği, recall'a ağırlık veren F2 skoruna göre yine eğitim setinde seçildi.</li>
+      </ol>
+      <p>Tahmin sayfasındaki "öne çıkan değerler", kişinin her değeri sağlıklı grubun tipik değeriyle tek tek değiştirilerek hesaplanır. Etkiler toplanınca olasılığı vermez ve neden-sonuç anlamına gelmez.</p>
+    </section>
+
+    <section class="kutu">
+      <h2>Sınırlılıklar</h2>
+      <ul>
+        <li>Veri küçük; test setinde 184 kişi var ve birkaç kişilik fark sonuçları oynatır.</li>
+        <li>Kadın kayıtları az: 725 erkeğe karşı 193 kadın. Kadınlar için tahminler daha az güvenilir olabilir.</li>
+        <li>Veri, farklı kaynaklardan birleştirilmiş; ölçüm koşulları aynı olmayabilir.</li>
+        <li>Kayıtların %18,7'sinde kolesterol ölçülmemiş.</li>
+        <li>Model klinik ortamda denenmedi ve teşhis için uygun değildir.</li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>

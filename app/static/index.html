@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kalp Hastalığı Risk Tahmini</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/static/stil.css">
+  <script src="/static/tahmin.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="kap">
+      <a class="marka" href="/">Kalp Hastalığı Risk Tahmini</a>
+      <nav aria-label="Sayfalar">
+        <a href="/" aria-current="page">Tahmin</a>
+        <a href="/karsilastirma">Karşılaştırma</a>
+        <a href="/hakkinda">Hakkında</a>
+      </nav>
+    </div>
+  </header>
+  <div class="teshis-notu" role="note">
+    <p class="kap">Bu uygulama bir ders projesidir, tıbbi teşhis aracı değildir. Sağlık kararları için hekime başvurun.</p>
+  </div>
+  <main class="kap">
+    <h1>Kalp hastalığı riskini tahmin edin</h1>
+    <p class="giris">11 klinik bilgiyi girin; model, benzer kayıtlardan öğrendiklerine göre kalp hastalığı olasılığını hesaplasın.</p>
+    <div class="iki-sutun">
+      <form id="tahmin-formu" novalidate>
+        <fieldset class="kutu">
+          <legend>Kişisel bilgiler</legend>
+          <div class="alanlar">
+            <div class="alan">
+              <label for="Age">Yaş</label>
+              <small id="Age-aciklama">18 ile 100 arasında.</small>
+              <input type="number" id="Age" name="Age" aria-describedby="Age-aciklama Age-hata">
+              <p class="hata" id="Age-hata"></p>
+            </div>
+            <div class="alan">
+              <label for="Sex">Cinsiyet</label>
+              <small id="Sex-aciklama">Veri setinde yalnızca bu iki seçenek var.</small>
+              <select id="Sex" name="Sex" aria-describedby="Sex-aciklama Sex-hata">
+                <option value="">Seçin</option>
+                <option value="F">Kadın</option>
+                <option value="M">Erkek</option>
+              </select>
+              <p class="hata" id="Sex-hata"></p>
+            </div>
+          </div>
+        </fieldset>
+        <fieldset class="kutu">
+          <legend>Ölçümler</legend>
+          <div class="alanlar">
+            <div class="alan">
+              <label for="RestingBP">Dinlenme tansiyonu (mm Hg)</label>
+              <small id="RestingBP-aciklama">Dinlenirken ölçülen büyük tansiyon; 12 ise 120 yazın.</small>
+              <input type="number" id="RestingBP" name="RestingBP" aria-describedby="RestingBP-aciklama RestingBP-hata">
+              <p class="hata" id="RestingBP-hata"></p>
+            </div>
+            <div class="alan">
+              <label for="Cholesterol">Kolesterol (mg/dL)</label>
+              <small id="Cholesterol-aciklama">Kandaki toplam kolesterol. Bilmiyorsanız boş bırakın.</small>
+              <input type="number" id="Cholesterol" name="Cholesterol" aria-describedby="Cholesterol-aciklama Cholesterol-hata">
+              <p class="hata" id="Cholesterol-hata"></p>
+            </div>
+            <div class="alan">
+              <label for="FastingBS">Açlık kan şekeri</label>
+              <small id="FastingBS-aciklama">En az 8 saat açlıktan sonra ölçülen kan şekeri.</small>
+              <select id="FastingBS" name="FastingBS" aria-describedby="FastingBS-aciklama FastingBS-hata">
+                <option value="">Seçin</option>
+                <option value="0">120 mg/dL veya altı</option>
+                <option value="1">120 mg/dL üstü</option>
+              </select>
+              <p class="hata" id="FastingBS-hata"></p>
+            </div>
+          </div>
+        </fieldset>
+        <fieldset class="kutu">
+          <legend>EKG ve egzersiz</legend>
+          <div class="alanlar">
+            <div class="alan">
+              <label for="ChestPainType">Göğüs ağrısı tipi</label>
+              <small id="ChestPainType-aciklama">Anjina, kalbe az kan gitmesinden kaynaklanan göğüs ağrısıdır.</small>
+              <select id="ChestPainType" name="ChestPainType" aria-describedby="ChestPainType-aciklama ChestPainType-hata">
+                <option value="">Seçin</option>
+                <option value="TA">Tipik anjina</option>
+                <option value="ATA">Atipik anjina</option>
+                <option value="NAP">Anjina dışı ağrı</option>
+                <option value="ASY">Belirti yok</option>
+              </select>
+              <p class="hata" id="ChestPainType-hata"></p>
+            </div>
+            <div class="alan">
+              <label for="RestingECG">Dinlenme EKG'si</label>
+              <small id="RestingECG-aciklama">Dinlenirken kalbin elektriksel kaydı.</small>
+              <select id="RestingECG" name="RestingECG" aria-describedby="RestingECG-aciklama RestingECG-hata">
+                <option value="">Seçin</option>
+                <option value="Normal">Normal</option>
+                <option value="ST">ST-T anormalliği</option>
+                <option value="LVH">Sol karıncık kalınlaşması</option>
+              </select>
+              <p class="hata" id="RestingECG-hata"></p>
+            </div>
+            <div class="alan">
+              <label for="MaxHR">En yüksek nabız</label>
+              <small id="MaxHR-aciklama">Egzersiz testinde ulaşılan en yüksek dakika atımı.</small>
+              <input type="number" id="MaxHR" name="MaxHR" aria-describedby="MaxHR-aciklama MaxHR-hata">
+              <p class="hata" id="MaxHR-hata"></p>
+            </div>
+            <div class="alan">
+              <label for="ExerciseAngina">Egzersizle gelen göğüs ağrısı</label>
+              <small id="ExerciseAngina-aciklama">Efor sırasında göğüs ağrısı oluyor mu?</small>
+              <select id="ExerciseAngina" name="ExerciseAngina" aria-describedby="ExerciseAngina-aciklama ExerciseAngina-hata">
+                <option value="">Seçin</option>
+                <option value="N">Yok</option>
+                <option value="Y">Var</option>
+              </select>
+              <p class="hata" id="ExerciseAngina-hata"></p>
+            </div>
+            <div class="alan">
+              <label for="Oldpeak">ST çökmesi (Oldpeak)</label>
+              <small id="Oldpeak-aciklama">Egzersizde EKG'deki ST bölümünün dinlenmeye göre ne kadar çöktüğü (-3 ile 7).</small>
+              <input type="number" id="Oldpeak" name="Oldpeak" aria-describedby="Oldpeak-aciklama Oldpeak-hata" step="0.1">
+              <p class="hata" id="Oldpeak-hata"></p>
+            </div>
+            <div class="alan">
+              <label for="ST_Slope">ST eğimi</label>
+              <small id="ST_Slope-aciklama">Egzersizin en yoğun anında ST bölümünün yönü.</small>
+              <select id="ST_Slope" name="ST_Slope" aria-describedby="ST_Slope-aciklama ST_Slope-hata">
+                <option value="">Seçin</option>
+                <option value="Up">Yukarı</option>
+                <option value="Flat">Düz</option>
+                <option value="Down">Aşağı</option>
+              </select>
+              <p class="hata" id="ST_Slope-hata"></p>
+            </div>
+          </div>
+        </fieldset>
+        <div class="dugmeler">
+          <button type="submit" class="birincil" id="tahmin-dugmesi">Tahmin et</button>
+          <button type="button" class="ikincil" id="ornek-dugmesi">Örnek değerlerle doldur</button>
+        </div>
+        <p class="hata" id="genel-hata" role="alert"></p>
+      </form>
+
+      <section class="kutu sonuc" id="sonuc" aria-live="polite" tabindex="-1" aria-labelledby="sonuc-baslik">
+        <h2 id="sonuc-baslik">Sonuç</h2>
+        <p id="sonuc-bos">Formu doldurup "Tahmin et" düğmesine bastığınızda sonuç burada görünür.</p>
+        <div id="sonuc-icerik" hidden>
+          <span class="karar" id="karar"></span>
+          <p class="olasilik" id="olasilik"></p>
+          <p class="kucuk">Modelin hesapladığı kalp hastalığı olasılığı</p>
+          <div class="olcek" aria-hidden="true">
+            <div class="olcek-dolu" id="olcek-dolu"></div>
+            <div class="olcek-esik" id="olcek-esik"><span id="esik-etiketi"></span></div>
+          </div>
+          <p class="olcek-uclari" aria-hidden="true"><span>%0</span><span>%100</span></p>
+          <p class="kucuk" id="esik-aciklamasi"></p>
+          <ul class="uyarilar" id="uyarilar" hidden></ul>
+          <h3>Tahminde öne çıkan değerler</h3>
+          <ul class="etkenler" id="etkenler"></ul>
+          <p class="kucuk">Her değer, sağlıklı kişilerin tipik değeriyle değiştirildiğinde olasılığın kaç puan oynadığını gösterir. Bu etkiler toplanınca olasılığı vermez ve neden-sonuç ilişkisi anlamına gelmez.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
