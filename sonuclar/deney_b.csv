@@ -1,0 +1,6 @@
+model,sutun_yok,sutun_var,kazanc
+Lojistik Regresyon,0.9221,0.9277,0.0056
+KNN,0.8943,0.8964,0.0021
+Karar Ağacı,0.7838,0.8042,0.0205
+Random Forest,0.926,0.9269,0.0009
+Ortalama,0.8815,0.8888,0.0073
