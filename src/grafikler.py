@@ -63,3 +63,20 @@ def kolesterol_dagilimi_ciz(ham_veri):
     eksen.grid(axis="y")
     eksen.legend(frameon=False)
     _kaydet(sekil, "kolesterol_dagilimi.png")
+
+
+def optimizasyon_ciz(tablo):
+    """Her modelin optimizasyon öncesi ve sonrası çapraz doğrulama skorunu yan yana gösterir."""
+    konum = np.arange(len(tablo))
+    sekil, eksen = plt.subplots(figsize=(8, 4.4))
+    for kayma, on_ek, renk, etiket in [(-0.19, "once", GRI, "Öncesi"), (0.19, "sonra", MAVI, "Sonrası")]:
+        ortalama, sapma = tablo[f"{on_ek}_ortalama"], tablo[f"{on_ek}_std"]
+        eksen.bar(konum + kayma, ortalama, width=0.36, yerr=sapma, color=renk, label=etiket,
+                  error_kw={"ecolor": "#555555", "capsize": 3, "elinewidth": 1})
+        for x, deger in zip(konum + kayma, ortalama):
+            eksen.text(x, 0.03, f"{deger:.3f}", ha="center", color="white" if renk == MAVI else "black")
+    eksen.set_xticks(konum, tablo["model"])
+    eksen.set(title="Optimizasyon öncesi ve sonrası (5 kat ortalaması)", ylabel="ROC-AUC", ylim=(0, 1.12))
+    eksen.grid(axis="y")
+    eksen.legend(frameon=False, ncols=2, loc="upper right")
+    _kaydet(sekil, "optimizasyon.png")

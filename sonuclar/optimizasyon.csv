@@ -1,0 +1,5 @@
+model,once_ortalama,once_std,sonra_ortalama,sonra_std,kazanc,en_iyi_parametreler
+Lojistik Regresyon,0.9221,0.0345,0.9224,0.0339,0.0003,"{""C"": 1, ""class_weight"": ""balanced""}"
+KNN,0.8943,0.0382,0.9227,0.0332,0.0285,"{""n_neighbors"": 31, ""p"": 1, ""weights"": ""uniform""}"
+Karar Ağacı,0.7838,0.0566,0.9131,0.0244,0.1294,"{""criterion"": ""gini"", ""max_depth"": 5, ""min_samples_leaf"": 20}"
+Random Forest,0.926,0.0249,0.9324,0.0257,0.0064,"{""max_depth"": 8, ""max_features"": ""sqrt"", ""min_samples_leaf"": 4, ""n_estimators"": 400}"
