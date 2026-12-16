@@ -1,0 +1,11 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Sistem ve editör
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
