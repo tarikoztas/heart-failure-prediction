@@ -1,0 +1,50 @@
+{
+  "model": "Random Forest",
+  "esik": 0.27,
+  "parametreler": {
+    "max_depth": 8,
+    "max_features": "sqrt",
+    "min_samples_leaf": 4,
+    "n_estimators": 400
+  },
+  "on_isleme": {
+    "doldurma": "Medyan",
+    "olcekleme": "StandardScaler",
+    "kolesterol_eksik": false
+  },
+  "tipik_degerler": {
+    "Age": 52.0,
+    "RestingBP": 130.0,
+    "Cholesterol": 234.0,
+    "MaxHR": 150.0,
+    "Oldpeak": 0.0,
+    "Sex": "M",
+    "ChestPainType": "ATA",
+    "RestingECG": "Normal",
+    "ExerciseAngina": "N",
+    "ST_Slope": "Up",
+    "FastingBS": 0
+  },
+  "egitim_araliklari": {
+    "Age": [
+      29.0,
+      77.0
+    ],
+    "RestingBP": [
+      92.0,
+      200.0
+    ],
+    "Cholesterol": [
+      85.0,
+      603.0
+    ],
+    "MaxHR": [
+      60.0,
+      202.0
+    ],
+    "Oldpeak": [
+      -2.6,
+      5.6
+    ]
+  }
+}

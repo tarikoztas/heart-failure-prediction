@@ -7,9 +7,9 @@ matplotlib.use("Agg")
 
 import matplotlib.pyplot as plt
 import numpy as np
-from sklearn.metrics import confusion_matrix, roc_auc_score, roc_curve
+from sklearn.metrics import roc_auc_score, roc_curve
 
-from src.ayarlar import GRAFIK_KLASORU, HEDEF, OZELLIK_ADLARI
+from src.ayarlar import GRAFIK_KLASORU, HEDEF
 
 MAVI, TURUNCU, GRI = "#257de0", "#f47230", "#c9c9c9"
 # Her model bütün grafiklerde aynı renk ve çizgi biçimiyle gösterilir.
@@ -80,3 +80,70 @@ def optimizasyon_ciz(tablo):
     eksen.grid(axis="y")
     eksen.legend(frameon=False, ncols=2, loc="upper right")
     _kaydet(sekil, "optimizasyon.png")
+
+
+def esik_egrisi_ciz(tablo, secilen_esik):
+    """Eşik değiştikçe recall, precision ve F2 skorunun nasıl değiştiğini gösterir."""
+    sekil, eksen = plt.subplots(figsize=(8, 4.4))
+    for sutun, etiket, renk, cizgi in [
+        ("recall", "Recall", MAVI, "-"),
+        ("precision", "Precision", TURUNCU, "--"),
+        ("f2", "F2", "#00b894", "-."),
+    ]:
+        eksen.plot(tablo["esik"], tablo[sutun], color=renk, linestyle=cizgi, linewidth=2, label=etiket)
+    eksen.axvline(secilen_esik, color="#555555", linewidth=1)
+    metin = f"Seçilen eşik: {secilen_esik:.2f}".replace(".", ",")
+    eksen.annotate(metin, (secilen_esik, 0.42), xytext=(6, 0), textcoords="offset points")
+    eksen.set(title="Karar eşiğinin etkisi (eğitim seti, çapraz doğrulama)", xlabel="Karar eşiği",
+              ylabel="Skor", ylim=(0.4, 1.02))
+    eksen.grid()
+    eksen.legend(frameon=False, loc="lower center")
+    _kaydet(sekil, "esik_egrisi.png")
+
+
+def roc_egrileri_ciz(y_test, olasiliklar):
+    """Dört modelin test setindeki ROC eğrilerini aynı eksende gösterir."""
+    sekil, eksen = plt.subplots(figsize=(6.4, 5.6))
+    for ad, olasilik in olasiliklar.items():
+        yanlis_pozitif_orani, dogru_pozitif_orani, _ = roc_curve(y_test, olasilik)
+        renk, cizgi = MODEL_STILLERI[ad]
+        eksen.plot(yanlis_pozitif_orani, dogru_pozitif_orani, color=renk, linestyle=cizgi, linewidth=2,
+                   label=f"{ad} ({roc_auc_score(y_test, olasilik):.3f})")
+    eksen.plot([0, 1], [0, 1], color=GRI, linewidth=1, label="Rastgele tahmin (0.500)")
+    eksen.set(title="ROC eğrileri (test seti)", xlabel="Yanlış pozitif oranı", ylabel="Doğru pozitif oranı (recall)")
+    eksen.grid()
+    eksen.legend(frameon=False, loc="lower right", title="Model (ROC-AUC)")
+    _kaydet(sekil, "roc_egrileri.png")
+
+
+def karisiklik_matrisleri_ciz(tablo, basliklar, dosya_adi):
+    """Tablodaki her satır için bir karışıklık matrisi çizer (iki sütunlu düzen)."""
+    satir_sayisi = (len(tablo) + 1) // 2
+    sekil, eksenler = plt.subplots(satir_sayisi, 2, figsize=(8.4, 3.7 * satir_sayisi))
+    for eksen, baslik, (_, satir) in zip(eksenler.flat, basliklar, tablo.iterrows()):
+        matris = np.array([
+            [satir["dogru_negatif"], satir["yanlis_pozitif"]],
+            [satir["yanlis_negatif"], satir["dogru_pozitif"]],
+        ], dtype=int)
+        eksen.imshow(matris, cmap="Blues", vmin=0, vmax=matris.sum() * 0.7)
+        for (i, j), sayi in np.ndenumerate(matris):
+            eksen.text(j, i, sayi, ha="center", va="center", fontsize=16,
+                       color="white" if sayi > matris.sum() * 0.4 else "black")
+        eksen.set_xticks([0, 1], ["Normal", "Hasta"])
+        eksen.set_yticks([0, 1], ["Normal", "Hasta"])
+        eksen.set(xlabel="Tahmin", ylabel="Gerçek")
+        eksen.set_title(baslik, fontsize=12)
+        eksen.spines[:].set_visible(False)
+    _kaydet(sekil, dosya_adi)
+
+
+def onem_ciz(tablo, model_adi):
+    """Final modelde her özelliğin permutation importance değerini gösterir."""
+    sirali = tablo.sort_values("onem")
+    sekil, eksen = plt.subplots(figsize=(8, 4.8))
+    eksen.barh(sirali["ozellik"], sirali["onem"], xerr=sirali["std"], color=MAVI, height=0.6,
+               error_kw={"ecolor": "#555555", "capsize": 2, "elinewidth": 1})
+    eksen.set(title=f"Özelliklerin önemi ({model_adi}, test seti)",
+              xlabel="Sütun karıştırılınca ROC-AUC'deki ortalama düşüş")
+    eksen.grid(axis="x")
+    _kaydet(sekil, "ozellik_onemi.png")

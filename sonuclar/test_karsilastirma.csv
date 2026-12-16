@@ -1,0 +1,5 @@
+model,esik,accuracy,precision,recall,f1,roc_auc,dogru_negatif,yanlis_pozitif,yanlis_negatif,dogru_pozitif
+Lojistik Regresyon,0.5,0.875,0.899,0.8725,0.8856,0.9316,72,10,13,89
+KNN,0.5,0.8913,0.91,0.8922,0.901,0.9327,73,9,11,91
+Karar Ağacı,0.5,0.7935,0.7909,0.8529,0.8208,0.8836,59,23,15,87
+Random Forest,0.5,0.8533,0.8571,0.8824,0.8696,0.925,67,15,12,90
