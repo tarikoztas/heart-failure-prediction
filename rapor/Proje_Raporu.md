@@ -5,7 +5,7 @@
 | **Üniversite** | İstanbul Üniversitesi-Cerrahpaşa |
 | **Ders** | Introduction to Machine Learning, dönem projesi |
 | **Hazırlayan** | Tarık Öztaş |
-| **Öğrenci numarası** | [ÖĞRENCİ NO] |
+| **Öğrenci numarası** | 1306230040 |
 | **Tarih** | Aralık 2026 |
 | **Kaynak kod** | https://github.com/tarikoztas/heart-failure-prediction |
 | **Veri seti** | https://www.kaggle.com/datasets/fedesoriano/heart-failure-prediction |
