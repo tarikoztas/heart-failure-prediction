@@ -7,7 +7,7 @@
 ![Tahmin sayfası](rapor/gorseller/tahmin.png)
 
 - **Veri seti:** [Heart Failure Prediction Dataset (Kaggle)](https://www.kaggle.com/datasets/fedesoriano/heart-failure-prediction), 918 kayıt ve 11 özellik
-- **Rapor:** [rapor/Proje_Raporu.md](rapor/Proje_Raporu.md)
+- **Rapor:** [rapor/Proje_Raporu.pdf](rapor/Proje_Raporu.pdf) (düz metin hali: [rapor/Proje_Raporu.md](rapor/Proje_Raporu.md))
 - **Modeller:** Lojistik Regresyon, KNN, Karar Ağacı, Random Forest
 
 ## Kurulum ve çalıştırma
